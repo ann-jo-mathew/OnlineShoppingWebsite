@@ -140,7 +140,10 @@ function renderNavbar() {
     const navHtml = `
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="index.html">ShopOnline</a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <span class="material-icons">shopping_bag</span>
+                <span class="fw-bold">OmniShop</span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
