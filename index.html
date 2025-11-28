@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - ShopOnline</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Welcome to ShopOnline</h1>
+            <p class="lead">Discover the best products at unbeatable prices.</p>
+            <a href="shop.html" class="btn btn-secondary btn-lg mt-3">Start Shopping</a>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4" style="color: var(--primary-color);">Featured Categories</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <span class="material-icons" style="font-size: 48px; color: var(--primary-color);">smartphone</span>
+                    <h5 class="card-title mt-3">Electronics</h5>
+                    <p class="card-text">Latest gadgets and devices.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <span class="material-icons" style="font-size: 48px; color: var(--primary-color);">checkroom</span>
+                    <h5 class="card-title mt-3">Fashion</h5>
+                    <p class="card-text">Trendy clothing and accessories.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <span class="material-icons" style="font-size: 48px; color: var(--primary-color);">home</span>
+                    <h5 class="card-title mt-3">Home & Living</h5>
+                    <p class="card-text">Essentials for your home.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Redirect if not logged in
+        if (!getCurrentUser()) {
+            window.location.href = 'login.html';
+        }
+        renderNavbar();
+    </script>
+</body>
+</html>
