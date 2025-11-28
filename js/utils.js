@@ -14,8 +14,53 @@ function initData() {
     if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
         localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([]));
     }
-    if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
-        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify([]));
+    const storedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    if (!storedProducts || JSON.parse(storedProducts).length === 0) {
+        const sampleProducts = [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: "2999",
+                description: "High-quality wireless headphones with noise cancellation.",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 2,
+                name: "Smart Watch",
+                price: "4999",
+                description: "Track your fitness and stay connected.",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 3,
+                name: "Running Shoes",
+                price: "2499",
+                description: "Comfortable and durable running shoes.",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 4,
+                name: "Laptop Backpack",
+                price: "1499",
+                description: "Stylish and spacious backpack for your laptop.",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 5,
+                name: "Digital Camera",
+                price: "45000",
+                description: "Capture life's moments in stunning detail.",
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&auto=format&fit=crop&q=60"
+            },
+            {
+                id: 6,
+                name: "Gaming Mouse",
+                price: "999",
+                description: "Ergonomic gaming mouse with RGB lighting.",
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&auto=format&fit=crop&q=60"
+            }
+        ];
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(sampleProducts));
     }
     // Cart will be an object keyed by user email: { 'user@email.com': [ {productId, quantity} ] }
     if (!localStorage.getItem(STORAGE_KEYS.CART)) {

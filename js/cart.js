@@ -92,7 +92,7 @@ function renderCart() {
                         <span>${product.name}</span>
                     </div>
                 </td>
-                <td>$${product.price}</td>
+                <td>Rs. ${product.price}</td>
                 <td>
                     <div class="d-flex align-items-center">
                         <button class="btn btn-sm btn-secondary me-2" onclick="updateQuantity(${product.id}, -1)">-</button>
@@ -100,7 +100,7 @@ function renderCart() {
                         <button class="btn btn-sm btn-secondary ms-2" onclick="updateQuantity(${product.id}, 1)">+</button>
                     </div>
                 </td>
-                <td>$${itemTotal.toFixed(2)}</td>
+                <td>Rs. ${itemTotal.toFixed(2)}</td>
                 <td>
                     <button class="btn btn-danger btn-sm" onclick="removeFromCart(${product.id})">
                         <span class="material-icons" style="font-size: 18px;">delete</span>

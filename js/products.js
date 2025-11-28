@@ -23,7 +23,7 @@ function renderShop() {
                 <img src="${product.image || 'https://via.placeholder.com/300'}" class="card-img-top" alt="${product.name}">
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${product.name}</h5>
-                    <p class="card-text text-muted">$${product.price}</p>
+                    <p class="card-text text-muted">Rs. ${product.price}</p>
                     <p class="card-text">${product.description}</p>
                     <div class="mt-auto">
                         <button onclick="addToCart(${product.id})" class="btn btn-primary w-100 mb-2">Add to Cart</button>
@@ -33,6 +33,38 @@ function renderShop() {
                                 <button onclick="deleteProductHandler(${product.id})" class="btn btn-danger flex-grow-1">Delete</button>
                             </div>
                         ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function renderFeaturedProducts() {
+    const products = getProducts().slice(0, 3); // Get first 3 products
+    const container = document.getElementById('featured-products');
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (products.length === 0) {
+        container.innerHTML = '<p class="text-center">No featured products available.</p>';
+        return;
+    }
+
+    products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'col-md-4';
+        card.innerHTML = `
+            <div class="card h-100">
+                <img src="${product.image || 'https://via.placeholder.com/300'}" class="card-img-top" alt="${product.name}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${product.name}</h5>
+                    <p class="card-text text-muted">Rs. ${product.price}</p>
+                    <div class="mt-auto">
+                        <button onclick="addToCart(${product.id})" class="btn btn-primary w-100">Add to Cart</button>
                     </div>
                 </div>
             </div>
